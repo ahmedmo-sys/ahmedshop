@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHMED</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: #f4f4f4;
+}
+
+/* Navbar */
+header {
+    background: #111;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-btn {
+    font-size: 25px;
+    cursor: pointer;
+    display: none;
+}
+
+nav {
+    display: flex;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    height: 90vh;
+    background: linear-gradient(-45deg, #00bcd4, #2196f3, #673ab7);
+    background-size: 400% 400%;
+    animation: move 8s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+@keyframes move {
+    0% {background-position:0%}
+    50% {background-position:100%}
+    100% {background-position:0%}
+}
+
+/* Sections */
+.section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    width: 250px;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* صور */
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* اسم وسعر */
+.card h3 {
+    margin: 10px 0 5px;
+}
+
+.card p {
+    color: green;
+    font-weight: bold;
+}
+
+/* زر شراء */
+.card button {
+    margin-top: 10px;
+    padding: 8px;
+    width: 100%;
+    border: none;
+    background: black;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.card button:hover {
+    background: #00bcd4;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111;
+        width: 100%;
+        flex-direction: column;
+        display: none;
+    }
+
+    nav a {
+        padding: 15px;
+        border-top: 1px solid #333;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🔥 AHMED MO</h2>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="menu">
+        <a href="#">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#products">المنتجات</a>
+        <a href="login.html">تسجيل الدخول</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h2>SHOPSTORE</h2>
+        <p>BEST CLOTHES IN MIDDLE EAST</p>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <h2>الخدمات</h2>
+    <div class="cards">
+        <div class="card">T-SHIRTS</div>
+        <div class="card">JACKETS</div>
+        <div class="card">SHOES</div>
+    </div>
+</section>
+
+<section id="products" class="section">
+    <h2>المنتجات</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="images (1).jpg">
+            <h3>T-Shirt</h3>
+            <p>100 EGP</p>
+            <button onclick="buy()">شراء</button>
+        </div>
+
+        <div class="card">
+            <img src="Men_sJackets2026-Dockland-W25JKCA06BK_1.jpg">
+            <h3>Jacket</h3>
+            <p>250 EGP</p>
+            <button onclick="buy()">شراء</button>
+        </div>
+
+        <div class="card">
+            <img src="images.jpg">
+            <h3>Shoes</h3>
+            <p>300 EGP</p>
+            <button onclick="buy()">شراء</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("show");
+}
+
+function buy(){
+    alert("تم إضافة المنتج للسلة 🛒");
+}
+</script>
+
+</body>
+</html>
